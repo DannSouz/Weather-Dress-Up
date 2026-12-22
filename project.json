@@ -1,0 +1,79 @@
+{
+  "contentrating": "Everyone",
+  "description": "Janela pastel retrô / Dark Coquette totalmente automática com detecção de localização, clima em tempo real (Open-Meteo), animações climáticas lá fora, dica prática a cada 30 min e bonequinha chibi com look sugerido.",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "city": {
+        "index": 0,
+        "order": 100,
+        "text": "Cidade fixa opcional (deixe vazio para automático)",
+        "type": "text",
+        "value": ""
+      },
+      "soturnomode": {
+        "index": 1,
+        "order": 101,
+        "text": "Tema Dark Coquette / Soturno",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "Automático (Noite e Tempestade)", "value": "auto" },
+          { "label": "Sempre Dark Coquette", "value": "on" },
+          { "label": "Sempre Pastel Claro", "value": "off" }
+        ]
+      },
+      "refreshminutes": {
+        "index": 2,
+        "order": 102,
+        "text": "Atualizar clima a cada (minutos)",
+        "type": "slider",
+        "min": 10,
+        "max": 120,
+        "value": 30,
+        "editable": true
+      },
+      "position": {
+        "index": 3,
+        "order": 103,
+        "text": "Posição da Janela na Tela",
+        "type": "combo",
+        "value": "center",
+        "options": [
+          { "label": "Centro", "value": "center" },
+          { "label": "Direita (livre pra ícones à esquerda)", "value": "right" },
+          { "label": "Esquerda", "value": "left" }
+        ]
+      },
+      "widgetscale": {
+        "index": 4,
+        "order": 104,
+        "text": "Tamanho da Janela (%)",
+        "type": "slider",
+        "min": 75,
+        "max": 125,
+        "value": 100,
+        "editable": true
+      },
+      "showclock": {
+        "index": 5,
+        "order": 105,
+        "text": "Mostrar relógio e data na barra",
+        "type": "bool",
+        "value": true
+      },
+      "showcontrols": {
+        "index": 6,
+        "order": 106,
+        "text": "Mostrar botões discretos na barra (☾ e ↻)",
+        "type": "bool",
+        "value": true
+      }
+    }
+  },
+  "title": "Weather Dress-Up",
+  "type": "web",
+  "version": 2
+}

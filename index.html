@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janela de Clima &amp; Sugestor de Look</title>
+  <!-- Fontes editoriais opcionais com fallback local gracioso (funciona 100% offline também) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-sunny pos-center">
+  <!-- Fundo ambiente estilo papelaria quadriculada com doodles ilustrados à mão (claro e escuro) -->
+  <div class="wallpaper-backdrop" aria-hidden="true">
+    <div class="backdrop-grid"></div>
+    <div class="backdrop-vignette"></div>
+    <div class="backdrop-glow glow-1"></div>
+    <div class="backdrop-glow glow-2"></div>
+
+    <!-- Doodles laterais ilustrados à mão (estrelas vazadas, corações e cerejinhas) -->
+    <div class="backdrop-doodles">
+      <!-- Esquerda superior: estrela desenhada + estrelinha -->
+      <svg class="doodle d-star-tl" viewBox="0 0 42 42" fill="none">
+        <path d="M21 4 C22 15, 27 20, 38 21 C27 22, 22 27, 21 38 C20 27, 15 22, 4 21 C15 20, 20 15, 21 4 Z" class="doodle-stroke" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+      <svg class="doodle d-star-tl2" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2 C12.6 8.5, 15.5 11.4, 22 12 C15.5 12.6, 12.6 15.5, 12 22 C11.4 15.5, 8.5 12.6, 2 12 C8.5 11.4, 11.4 8.5, 12 2 Z" class="doodle-stroke" stroke-width="1.5" />
+      </svg>
+
+      <!-- Esquerda inferior: coraçãozinho + estrela vazada -->
+      <svg class="doodle d-heart-bl" viewBox="0 0 40 36" fill="none">
+        <path d="M20 31 C19 30, 5 22, 5 12.5 C5 7.5, 9 4.5, 13.5 4.5 C16.6 4.5, 18.8 6.3, 20 8.5 C21.2 6.3, 23.4 4.5, 26.5 4.5 C31 4.5, 35 7.5, 35 12.5 C35 22, 21 30, 20 31 Z" class="doodle-heart-fill doodle-stroke" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+      <svg class="doodle d-star-bl" viewBox="0 0 30 30" fill="none">
+        <path d="M15 3 C15.8 11, 19 14.2, 27 15 C19 15.8, 15.8 19, 15 27 C14.2 19, 11 15.8, 3 15 C11 14.2, 14.2 11, 15 3 Z" class="doodle-stroke" stroke-width="1.5" />
+      </svg>
+
+      <!-- Direita superior: coraçãozinho + estrela curva -->
+      <svg class="doodle d-heart-tr" viewBox="0 0 36 32" fill="none">
+        <path d="M18 28 C17 27, 4.5 19.5, 4.5 11 C4.5 6.8, 8 4, 12 4 C14.8 4, 16.8 5.6, 18 7.6 C19.2 5.6, 21.2 4, 24 4 C28 4, 31.5 6.8, 31.5 11 C31.5 19.5, 19 27, 18 28 Z" class="doodle-heart-fill doodle-stroke" stroke-width="1.55" stroke-linejoin="round" />
+      </svg>
+      <svg class="doodle d-star-tr" viewBox="0 0 42 42" fill="none">
+        <path d="M24 4 C23 15, 26 20, 37 22 C26 23, 20 27, 17 38 C18 27, 15 22, 5 20 C16 19, 21 15, 24 4 Z" class="doodle-stroke" stroke-width="1.55" stroke-linejoin="round" />
+      </svg>
+
+      <!-- Direita inferior: cerejinhas fofas com folhinha -->
+      <svg class="doodle d-cherries-br" viewBox="0 0 56 54" fill="none">
+        <!-- Cabinhos -->
+        <path d="M17 35 C18 22, 24 14, 31 9 C34 16, 37 25, 38 37" class="doodle-stem" stroke-width="1.8" stroke-linecap="round" fill="none" />
+        <!-- Folhinha -->
+        <path d="M31 9 C38 6, 46 8, 48 14 C42 16, 35 14, 31 9 Z" class="doodle-leaf doodle-stroke" stroke-width="1.4" stroke-linejoin="round" />
+        <!-- Cerejas -->
+        <circle cx="16" cy="39" r="9.5" class="doodle-cherry-fill doodle-stroke" stroke-width="1.55" />
+        <circle cx="38" cy="41" r="9.5" class="doodle-cherry-fill doodle-stroke" stroke-width="1.55" />
+        <!-- Brilhinhos -->
+        <path d="M12.5 35.5 Q14 33.5 16.5 34" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+        <path d="M34.5 37.5 Q36 35.5 38.5 36" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+      </svg>
+
+      <!-- Micro-estrelinhas extras -->
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+      <span class="sparkle s4">✦</span>
+    </div>
+  </div>
+
+  <!-- Palco principal -->
+  <main class="stage" id="stage">
+    <section class="retro-window" id="retroWindow" aria-label="Janela de Clima e Sugestor de Look">
+      <!-- Barra de título retrô girly -->
+      <header class="window-titlebar">
+        <div class="titlebar-left">
+          <div class="retro-dots" aria-hidden="true">
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-peach"></span>
+            <span class="dot dot-cream"></span>
+          </div>
+          <div class="window-title">
+            <span class="title-icon" id="titleIcon">☀</span>
+            <span class="title-vibe" id="cityVibeLabel">Detectando localização...</span>
+          </div>
+        </div>
+
+        <div class="titlebar-right">
+          <div class="clock-pill" id="clockPill">
+            <span id="clockTime">--:--</span>
+            <span class="clock-sep">·</span>
+            <span id="clockDate">---</span>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="soturnoQuickBtn"
+            title="Alternar tema Dark Coquette manualmente"
+            aria-label="Alternar tema Dark Coquette"
+            aria-pressed="false"
+          >
+            ☾
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="refreshBtn"
+            title="Atualizar clima agora"
+            aria-label="Atualizar clima"
+          >
+            ↻
+          </button>
+        </div>
+      </header>
+
+      <!-- Conteúdo principal em 2 colunas equilibradas -->
+      <div class="window-body">
+        <!-- COLUNA ESQUERDA: Janela ilustrada + faixa de métricas + dicas editoriais -->
+        <div class="left-column">
+          <!-- Janela em 3 camadas reais: animações climáticas LÁ FORA + canvas só nos vidros + moldura ilustrada vazada NA FRENTE -->
+          <div class="sky-frame" id="skyFrame">
+            <div class="sky-viewport" id="skyViewport">
+              <!-- CAMADA 1 (LÁ FORA): Céu, sol/feixes, lua/estrelas, nuvens em paralaxe, vento/pétalas, colinas -->
+              <div class="outside-world" aria-hidden="true">
+                <div class="sky-gradient"></div>
+
+                <!-- Feixes diagonais quentes de sol (visíveis no sol/parcialmente nublado) -->
+                <div class="sunbeams-layer">
+                  <span class="sunbeam sb-1"></span>
+                  <span class="sunbeam sb-2"></span>
+                  <span class="sunbeam sb-3"></span>
+                </div>
+
+                <!-- Estrelas piscando (noite) -->
+                <div class="stars-layer">
+                  <span class="star st-1"></span>
+                  <span class="star st-2"></span>
+                  <span class="star st-3"></span>
+                  <span class="star st-4"></span>
+                  <span class="star st-5"></span>
+                  <span class="star st-6"></span>
+                  <span class="star st-7"></span>
+                  <span class="star st-8"></span>
+                  <span class="star st-9"></span>
+                  <span class="star st-10"></span>
+                  <span class="star st-11"></span>
+                  <span class="star st-12"></span>
+                </div>
+
+                <!-- Sol animado girando suavemente lá fora -->
+                <div class="sun-wrapper">
+                  <div class="sun-halo"></div>
+                  <svg class="sun-svg" viewBox="0 0 120 120">
+                    <g class="sun-rays" stroke="#FFE69A" stroke-width="4.2" stroke-linecap="round">
+                      <line x1="60" y1="8" x2="60" y2="20" />
+                      <line x1="60" y1="100" x2="60" y2="112" />
+                      <line x1="8" y1="60" x2="20" y2="60" />
+                      <line x1="100" y1="60" x2="112" y2="60" />
+                      <line x1="23" y1="23" x2="31" y2="31" />
+                      <line x1="89" y1="89" x2="97" y2="97" />
+                      <line x1="97" y1="23" x2="89" y2="31" />
+                      <line x1="31" y1="89" x2="23" y2="97" />
+                    </g>
+                    <circle cx="60" cy="60" r="27" fill="#FFE9A3" />
+                    <circle cx="54" cy="54" r="20" fill="#FFF6CF" opacity="0.6" />
+                  </svg>
+                </div>
+
+                <!-- Lua crescente (noite) -->
+                <div class="moon-wrapper">
+                  <svg class="moon-svg" viewBox="0 0 100 100">
+                    <path d="M64 16 A32 32 0 1 0 84 68 A26 26 0 1 1 64 16 Z" fill="#FFF4C8" />
+                    <circle cx="38" cy="48" r="3.4" fill="#EED99C" opacity="0.65" />
+                    <circle cx="48" cy="62" r="2.2" fill="#EED99C" opacity="0.55" />
+                  </svg>
+                </div>
+
+                <!-- Nuvens macias em 4 camadas deslizando atrás dos caixilhos -->
+                <div class="clouds-layer">
+                  <svg class="cloud cloud-1" viewBox="0 0 180 70">
+                    <path d="M32 58 H148 C161 58 170 49 170 38 C170 28 162 20 151 20 C148 9 137 2 124 2 C110 2 98 10 95 22 C91 17 84 14 76 14 C61 14 49 25 48 39 C39 39 32 45 32 58 Z" />
+                  </svg>
+                  <svg class="cloud cloud-2" viewBox="0 0 160 64">
+                    <path d="M24 54 H134 C145 54 152 46 152 37 C152 28 145 21 135 21 C131 10 120 4 108 4 C95 4 85 11 81 22 C76 18 70 16 63 16 C50 16 40 26 39 38 C30 38 24 44 24 54 Z" />
+                  </svg>
+                  <svg class="cloud cloud-3" viewBox="0 0 190 72">
+                    <path d="M28 60 H160 C172 60 180 51 180 41 C180 31 172 24 162 24 C157 11 144 4 129 4 C114 4 102 12 97 24 C91 18 83 15 74 15 C59 15 47 26 45 40 C35 40 28 48 28 60 Z" />
+                  </svg>
+                  <svg class="cloud cloud-4" viewBox="0 0 150 60">
+                    <path d="M20 50 H126 C136 50 144 43 144 35 C144 26 137 20 128 20 C124 10 113 4 101 4 C89 4 79 11 76 21 C71 17 65 15 58 15 C46 15 36 24 35 36 C27 36 20 42 20 50 Z" />
+                  </svg>
+                </div>
+
+                <!-- Fitas de vento, folhinhas e pétalas rosadas passando lá fora -->
+                <div class="wind-layer">
+                  <svg class="wind-ribbon wr-1" viewBox="0 0 220 40" fill="none">
+                    <path d="M8 24 C55 24, 78 10, 130 14 C162 16, 182 8, 194 14 C204 19, 198 29, 186 28 C178 27, 177 20, 184 19" stroke-width="2.8" stroke-linecap="round" />
+                  </svg>
+                  <svg class="wind-ribbon wr-2" viewBox="0 0 190 36" fill="none">
+                    <path d="M10 20 C52 20, 86 28, 132 18 C154 13, 170 20, 166 27 C163 32, 154 31, 153 26" stroke-width="2.4" stroke-linecap="round" />
+                  </svg>
+                  <svg class="wind-leaf lf-1" viewBox="0 0 24 24">
+                    <path d="M4 18 C6 8, 14 4, 21 5 C20 13, 15 19, 4 18 Z" fill="#9FD3AE" />
+                    <path d="M5 17 C10 13, 14 10, 19 6" stroke="#6FA17E" stroke-width="1.3" fill="none" />
+                  </svg>
+                  <svg class="wind-leaf lf-2" viewBox="0 0 24 24">
+                    <path d="M5 16 C7 8, 15 5, 20 8 C18 14, 13 19, 5 16 Z" fill="#F8B9CA" />
+                  </svg>
+                  <svg class="wind-leaf lf-3" viewBox="0 0 24 24">
+                    <path d="M5 16 C7 8, 15 5, 20 8 C18 14, 13 19, 5 16 Z" fill="#FCD4DE" />
+                  </svg>
+                  <svg class="wind-leaf lf-4" viewBox="0 0 24 24">
+                    <path d="M4 18 C6 8, 14 4, 21 5 C20 13, 15 19, 4 18 Z" fill="#B6DFC1" />
+                  </svg>
+                </div>
+
+                <!-- Clarão de relâmpago (tempestade) lá fora -->
+                <div class="lightning-flash"></div>
+
+                <!-- Horizonte suave + luzinhas distantes à noite -->
+                <svg class="horizon-svg" viewBox="0 0 540 120" preserveAspectRatio="none">
+                  <path class="hill-back" d="M0 120 L0 64 Q85 28 190 60 T390 54 T540 62 L540 120 Z" />
+                  <path class="hill-front" d="M0 120 L0 80 Q115 52 235 78 T445 70 T540 78 L540 120 Z" />
+                  <!-- Luzinhas quentes de casinhas distantes (aparecem à noite) -->
+                  <g class="distant-lights">
+                    <circle cx="92" cy="84" r="2.4" />
+                    <circle cx="101" cy="86" r="1.9" />
+                    <circle cx="152" cy="91" r="2.2" />
+                    <circle cx="216" cy="95" r="2" />
+                    <circle cx="328" cy="92" r="2.3" />
+                    <circle cx="386" cy="86" r="2" />
+                  </g>
+                </svg>
+
+                <!-- Canvas vivo de chuva caindo lá fora + gotas no vidro + bokeh (ATRÁS da moldura e cortinas!) -->
+                <canvas id="rainCanvas" class="rain-canvas"></canvas>
+
+                <!-- Reflexo sutil do vidro (também atrás das cortinas/madeira) -->
+                <div class="glass-glare"></div>
+              </div>
+
+              <!-- CAMADA 2 (INTERIOR DO QUARTO — NA FRENTE): Molduras ilustradas com os 8 vidros 100% vazados -->
+              <img
+                class="window-frame-img frame-light"
+                src="assets/windows/frame_light.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
+              <img
+                class="window-frame-img frame-dark"
+                src="assets/windows/frame_dark.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
+
+              <!-- Vaporzinho vivo subindo da caneca no peitoril -->
+              <svg class="live-mug-steam" viewBox="0 0 40 44" aria-hidden="true">
+                <path class="mug-steam st-a" d="M14 36 C11 28, 18 22, 14 12" fill="none" stroke="rgba(255, 248, 244, 0.72)" stroke-width="1.8" stroke-linecap="round" />
+                <path class="mug-steam st-b" d="M24 36 C21 27, 28 20, 24 10" fill="none" stroke="rgba(255, 248, 244, 0.58)" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+
+              <!-- CAMADA 3 (UI): Card de temperatura real sobre os vidros inferiores esquerdos -->
+              <div class="sky-overlay-card">
+                <span class="temp-main" id="tempMain">--°C</span>
+                <div class="temp-meta">
+                  <span class="condition-text" id="conditionText">Carregando...</span>
+                  <span class="minmax-text" id="minMaxText">Mín --°C · Máx --°C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Métricas em superfície única rosada/creme -->
+          <div class="metrics-strip" role="list" aria-label="Indicadores climáticos">
+            <div class="metric-cell" role="listitem">
+              <span class="metric-label">Sensação</span>
+              <span class="metric-value" id="feelsLikeVal">--°C</span>
+            </div>
+            <div class="metric-cell" role="listitem">
+              <span class="metric-label">Chuva</span>
+              <span class="metric-value" id="rainChanceVal">--%</span>
+            </div>
+            <div class="metric-cell" role="listitem">
+              <span class="metric-label">Umidade</span>
+              <span class="metric-value" id="humidityVal">--%</span>
+            </div>
+            <div class="metric-cell" role="listitem">
+              <span class="metric-label">Vento</span>
+              <span class="metric-value" id="windVal">-- km/h</span>
+            </div>
+          </div>
+
+          <!-- Dicas práticas com superfície suave e tipografia editorial -->
+          <div class="tips-section">
+            <div class="section-heading">
+              <h2 class="editorial-title">
+                <span class="editorial-mark" aria-hidden="true">✦</span>
+                Dicas práticas
+              </h2>
+              <span class="update-note" id="lastUpdateText">Atualizando...</span>
+            </div>
+            <ul class="tips-list" id="tipsList" aria-live="polite">
+              <li class="tip-item">
+                <span class="tip-icon" aria-hidden="true">☁</span>
+                <span class="tip-text">Consultando a previsão do tempo da sua cidade...</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: Medalhão scrapbook + Bonequinha chibi ilustrada -->
+        <aside class="right-column" aria-label="Sugestor de look">
+          <div class="dressup-column">
+            <div class="dressup-header">
+              <h2 class="editorial-title">
+                <span class="editorial-mark" aria-hidden="true">✿</span>
+                Look sugerido
+              </h2>
+              <span class="mood-badge" id="outfitMood">Leve &amp; fresco</span>
+            </div>
+
+            <!-- Medalhão ilustrado com arco duplo, laço fofo, correntinhas de elos ovais (gotinha + estrelinha) e estrelas de 4 pontas -->
+            <div class="doll-medallion">
+              <!-- Arco interno fino paralelo formando moldura dupla delicada -->
+              <div class="medallion-inner-arch" aria-hidden="true"></div>
+
+              <!-- Laço de fita rosa cetim 3D pintado à mão (estilo do modelo) -->
+              <svg class="medallion-bow" viewBox="0 0 140 88" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bowLoopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFDCE8" />
+                    <stop offset="48%" stop-color="#FBB4CB" />
+                    <stop offset="86%" stop-color="#EE93B2" />
+                    <stop offset="100%" stop-color="#DF7C9E" />
+                  </linearGradient>
+                  <linearGradient id="bowUnderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#DE7D9E" />
+                    <stop offset="100%" stop-color="#C96488" />
+                  </linearGradient>
+                  <linearGradient id="bowTailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#DC7A9C" />
+                    <stop offset="32%" stop-color="#F6AAC4" />
+                    <stop offset="100%" stop-color="#FFD0E0" />
+                  </linearGradient>
+                  <linearGradient id="bowKnotGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFD8E5" />
+                    <stop offset="55%" stop-color="#F7AAC4" />
+                    <stop offset="100%" stop-color="#DF7E9F" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Fitas penduradas longas e graciosas com entalhe em V -->
+                <path
+                  d="M62 38 C53 49, 42 60, 29 70 L41 69 L45 81 C54 68, 61 54, 67 41 Z"
+                  fill="url(#bowTailGrad)"
+                  class="bow-outline"
+                  stroke-width="1.55"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M78 38 C87 49, 98 60, 111 70 L99 69 L95 81 C86 68, 79 54, 73 41 Z"
+                  fill="url(#bowTailGrad)"
+                  class="bow-outline"
+                  stroke-width="1.55"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Parte traseira / dobra inferior sombreada das abas (dá volume 3D) -->
+                <path
+                  d="M27 42 C29 52, 41 53, 62 41 L61 36 Z"
+                  fill="url(#bowUnderGrad)"
+                  class="bow-outline"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M113 42 C111 52, 99 53, 78 41 L79 36 Z"
+                  fill="url(#bowUnderGrad)"
+                  class="bow-outline"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Abas cheinhas estilo cetim dobrado (esquerda e direita) -->
+                <path
+                  d="M64 27 C52 16, 36 10, 25 11 C19 12, 18 18, 19 28 C20 38, 18 46, 25 47 C36 48, 52 44, 64 36 Z"
+                  fill="url(#bowLoopGrad)"
+                  class="bow-outline"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M76 27 C88 16, 104 10, 115 11 C121 12, 122 18, 121 28 C120 38, 122 46, 115 47 C104 48, 88 44, 76 36 Z"
+                  fill="url(#bowLoopGrad)"
+                  class="bow-outline"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Pregas macias saindo do nó central para dentro de cada aba -->
+                <path d="M63 31 C53 27, 45 26, 39 27" stroke="#D97E9E" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.72" />
+                <path d="M63 34 C54 34, 46 36, 40 38" stroke="#D97E9E" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6" />
+                <path d="M77 31 C87 27, 95 26, 101 27" stroke="#D97E9E" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.72" />
+                <path d="M77 34 C86 34, 94 36, 100 38" stroke="#D97E9E" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6" />
+
+                <!-- Brilhos suaves de cetim no topo e na dobra vertical de cada aba -->
+                <path d="M27 17 C36 16, 46 19, 55 25" stroke="#FFF4F8" stroke-width="2.3" stroke-linecap="round" fill="none" opacity="0.78" />
+                <path d="M113 17 C104 16, 94 19, 85 25" stroke="#FFF4F8" stroke-width="2.3" stroke-linecap="round" fill="none" opacity="0.78" />
+                <path d="M24 23 C24 30, 24 36, 25 40" stroke="#FFF4F8" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55" />
+                <path d="M116 23 C116 30, 116 36, 115 40" stroke="#FFF4F8" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55" />
+
+                <!-- Nó central almofadado -->
+                <path
+                  d="M62 24 C66 22.5, 74 22.5, 78 24 C79.5 29, 79 36, 77 41 C73.5 42.5, 66.5 42.5, 63 41 C61 36, 60.5 29, 62 24 Z"
+                  fill="url(#bowKnotGrad)"
+                  class="bow-outline"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path d="M65 26.5 Q70 25 75 26.5" stroke="#FFF5F8" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.82" />
+              </svg>
+
+              <!-- Ornamentos do medalhão: correntinhas de elinhos ovais ancoradas no arco + pingentes + estrelas 4 pontas -->
+              <svg class="medallion-ornaments" viewBox="0 0 300 410" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+                <!-- ===== CORRENTINHA ESQUERDA (ELINHOS OVAIS EM ARCO CÔNCAVO ANCORADO NO ARCO DUPLO) ===== -->
+                <g class="chain-oval-group" stroke-width="1.35">
+                  <ellipse cx="110" cy="8" rx="3.7" ry="2.1" transform="rotate(-68 110 8)" />
+                  <ellipse cx="106.5" cy="16" rx="3.7" ry="2.1" transform="rotate(-64 106.5 16)" />
+                  <ellipse cx="102" cy="24" rx="3.7" ry="2.1" transform="rotate(-59 102 24)" />
+                  <ellipse cx="97" cy="32" rx="3.7" ry="2.1" transform="rotate(-54 97 32)" />
+                  <ellipse cx="91" cy="39.5" rx="3.7" ry="2.1" transform="rotate(-48 91 39.5)" />
+                  <ellipse cx="84.5" cy="46.5" rx="3.7" ry="2.1" transform="rotate(-43 84.5 46.5)" />
+                  <ellipse cx="77" cy="53" rx="3.7" ry="2.1" transform="rotate(-37 77 53)" />
+                  <ellipse cx="69" cy="59" rx="3.7" ry="2.1" transform="rotate(-32 69 59)" />
+                  <ellipse cx="60.5" cy="64" rx="3.7" ry="2.1" transform="rotate(-27 60.5 64)" />
+                  <ellipse cx="51.5" cy="68.5" rx="3.7" ry="2.1" transform="rotate(-22 51.5 68.5)" />
+                  <ellipse cx="42" cy="72" rx="3.7" ry="2.1" transform="rotate(-17 42 72)" />
+                  <ellipse cx="32.5" cy="75" rx="3.7" ry="2.1" transform="rotate(-12 32.5 75)" />
+                  <ellipse cx="23.5" cy="77.5" rx="3.7" ry="2.1" transform="rotate(-8 23.5 77.5)" />
+                  <!-- Pendente vertical esquerdo saindo do ponto de ancoragem na curva do arco -->
+                  <ellipse cx="22" cy="85" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="93" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="101" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="109" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="117" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="125" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="133" rx="2.1" ry="3.6" />
+                  <ellipse cx="22" cy="141" rx="2.1" ry="3.6" />
+                </g>
+                <!-- Pingente gotinha d'água azul-pastel à esquerda -->
+                <path
+                  d="M22 146 C17.5 153, 15.5 158, 15.5 161.5 C15.5 165.2, 18.4 168, 22 168 C25.6 168, 28.5 165.2, 28.5 161.5 C28.5 158, 26.5 153, 22 146 Z"
+                  class="charm-drop"
+                  stroke-width="1.35"
+                  stroke-linejoin="round"
+                />
+                <path d="M19.2 159.5 C19.2 162, 20.1 163.8, 21.5 164.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.88" />
+
+                <!-- ===== CORRENTINHA DIREITA (ELINHOS OVAIS EM ARCO CÔNCAVO ANCORADO NO ARCO DUPLO) ===== -->
+                <g class="chain-oval-group" stroke-width="1.35">
+                  <ellipse cx="190" cy="8" rx="3.7" ry="2.1" transform="rotate(68 190 8)" />
+                  <ellipse cx="193.5" cy="16" rx="3.7" ry="2.1" transform="rotate(64 193.5 16)" />
+                  <ellipse cx="198" cy="24" rx="3.7" ry="2.1" transform="rotate(59 198 24)" />
+                  <ellipse cx="203" cy="32" rx="3.7" ry="2.1" transform="rotate(54 203 32)" />
+                  <ellipse cx="209" cy="39.5" rx="3.7" ry="2.1" transform="rotate(48 209 39.5)" />
+                  <ellipse cx="215.5" cy="46.5" rx="3.7" ry="2.1" transform="rotate(43 215.5 46.5)" />
+                  <ellipse cx="223" cy="53" rx="3.7" ry="2.1" transform="rotate(37 223 53)" />
+                  <ellipse cx="231" cy="59" rx="3.7" ry="2.1" transform="rotate(32 231 59)" />
+                  <ellipse cx="239.5" cy="64" rx="3.7" ry="2.1" transform="rotate(27 239.5 64)" />
+                  <ellipse cx="248.5" cy="68.5" rx="3.7" ry="2.1" transform="rotate(22 248.5 68.5)" />
+                  <ellipse cx="258" cy="72" rx="3.7" ry="2.1" transform="rotate(17 258 72)" />
+                  <ellipse cx="267.5" cy="75" rx="3.7" ry="2.1" transform="rotate(12 267.5 75)" />
+                  <ellipse cx="276.5" cy="77.5" rx="3.7" ry="2.1" transform="rotate(8 276.5 77.5)" />
+                  <!-- Pendente vertical direito saindo do ponto de ancoragem na curva do arco -->
+                  <ellipse cx="278" cy="85" rx="2.1" ry="3.6" />
+                  <ellipse cx="278" cy="93" rx="2.1" ry="3.6" />
+                  <ellipse cx="278" cy="101" rx="2.1" ry="3.6" />
+                  <ellipse cx="278" cy="109" rx="2.1" ry="3.6" />
+                  <ellipse cx="278" cy="117" rx="2.1" ry="3.6" />
+                  <ellipse cx="278" cy="125" rx="2.1" ry="3.6" />
+                  <ellipse cx="278" cy="133" rx="2.1" ry="3.6" />
+                </g>
+                <!-- Pingente estrelinha dourada brilhante à direita -->
+                <path
+                  d="M278 137 L281.2 147.2 L291 150.5 L281.2 153.8 L278 164 L274.8 153.8 L265 150.5 L274.8 147.2 Z"
+                  class="charm-star"
+                  stroke-width="1.2"
+                  stroke-linejoin="round"
+                />
+
+                <!-- ===== ESTRELAS DE 4 PONTAS DESENHADAS (FORA E DENTRO DO ARCO, COMO NA REFERÊNCIA) ===== -->
+                <!-- Fora topo esquerdo: estrela dourada grande + estrelinha rosa -->
+                <path d="M22 18 L24.8 26.2 L33 29 L24.8 31.8 L22 40 L19.2 31.8 L11 29 L19.2 26.2 Z" class="orn-star-gold" />
+                <path d="M10 47 L11.4 51.1 L15.5 52.5 L11.4 53.9 L10 58 L8.6 53.9 L4.5 52.5 L8.6 51.1 Z" class="orn-star-pink" />
+
+                <!-- Fora topo direito: estrela rosa + estrelinha dourada -->
+                <path d="M270 16 L272.2 22.8 L279 25 L272.2 27.2 L270 34 L267.8 27.2 L261 25 L267.8 22.8 Z" class="orn-star-pink" />
+                <path d="M285 35 L286.8 40.2 L292 42 L286.8 43.8 L285 49 L283.2 43.8 L278 42 L283.2 40.2 Z" class="orn-star-gold" />
+
+                <!-- Dentro do arco: esquerda alta (dourada), direita alta (rosa), meio esq (dourada), meio dir (rosa), base esq (dourada + rosa), base dir (rosa) -->
+                <path d="M51 98 L53 104 L59 106 L53 108 L51 114 L49 108 L43 106 L49 104 Z" class="orn-star-gold" />
+                <path d="M249 102 L250.8 107.2 L256 109 L250.8 110.8 L249 116 L247.2 110.8 L242 109 L247.2 107.2 Z" class="orn-star-pink" />
+                <path d="M88 242 L90 248 L96 250 L90 252 L88 258 L86 252 L80 250 L86 248 Z" class="orn-star-gold" />
+                <path d="M214 176 L216.2 182.8 L223 185 L216.2 187.2 L214 194 L211.8 187.2 L205 185 L211.8 182.8 Z" class="orn-star-pink" />
+                <path d="M28 352 L30.5 359.5 L38 362 L30.5 364.5 L28 372 L25.5 364.5 L18 362 L25.5 359.5 Z" class="orn-star-gold" />
+                <path d="M46 372 L47.4 376.1 L51.5 377.5 L47.4 378.9 L46 383 L44.6 378.9 L40.5 377.5 L44.6 376.1 Z" class="orn-star-pink" />
+                <path d="M268 326 L269.6 330.6 L274 332 L269.6 333.4 L268 338 L266.4 333.4 L262 332 L266.4 330.6 Z" class="orn-star-pink" />
+              </svg>
+
+              <!-- Halo suave atrás da personagem -->
+              <div class="medallion-moon-glow" aria-hidden="true"></div>
+
+              <!-- Badge centralizado na base da linha do arco (como no cartão de exemplo) -->
+              <div class="scrap-badge" id="scrapBadge">
+                <span class="scrap-badge-dot" aria-hidden="true"></span>
+                <span id="scrapBadgeText">--% chuva</span>
+              </div>
+
+              <!-- Bonequinha chibi ilustrada com troca automática conforme o clima -->
+              <div class="doll-chibi-wrap">
+                <div class="doll-ground-shadow" aria-hidden="true"></div>
+                <img
+                  id="dollChibiImg"
+                  class="doll-chibi-img"
+                  src="assets/dolls/doll_ac_rain.png"
+                  alt="Bonequinha chibi ilustrada com o look sugerido para o clima de hoje"
+                  draggable="false"
+                />
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/weatherApi.js"></script>
+  <script src="js/dressUpRules.js"></script>
+  <script src="js/rainCanvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
