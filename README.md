@@ -82,8 +82,6 @@ Weather-Dress-Up/
 
 ˚₊‧꒰ა 🎀 ໒꒱ ‧₊˚
 
-💗 feito com cuidado, clima real e estética coquette 💗
-
 🌷 por [Danna Souza](https://github.com/DannSouz) 🌷
 
 ⋆｡‧˚ʚ♡ɞ˚‧｡⋆
